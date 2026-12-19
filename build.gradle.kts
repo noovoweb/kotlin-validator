@@ -147,7 +147,7 @@ subprojects {
 // Aggregated coverage report across all modules: ./gradlew jacocoTestReport
 // (output in build/reports/jacoco/jacocoTestReport)
 dependencies {
-    subprojects.forEach { jacocoAggregation(it) }
+    subprojects.forEach { jacocoAggregation(project(it.path)) }
 }
 
 reporting {
