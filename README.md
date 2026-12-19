@@ -49,7 +49,7 @@ repositories {
     mavenCentral()
 }
 
-val kotlinValidatorVersion = "0.1.0-beta.10"
+val kotlinValidatorVersion = "0.1.0-beta.11"
 
 dependencies {
     implementation("com.noovoweb:kotlin-validator-annotations:$kotlinValidatorVersion")
@@ -113,7 +113,7 @@ Each adapter exposes a simplified `payload.validate(...)` extension that auto-di
 <summary><b>Spring Boot WebFlux</b> (reactive)</summary>
 
 ```kotlin
-val kotlinValidatorVersion = "0.1.0-beta.10"
+val kotlinValidatorVersion = "0.1.0-beta.11"
 
 dependencies {
     implementation("com.noovoweb:kotlin-validator-spring-webflux:$kotlinValidatorVersion")
@@ -164,7 +164,7 @@ Handle `ValidationException` in your `@ControllerAdvice` (or equivalent) to shap
 <summary><b>Spring Boot MVC</b> (blocking)</summary>
 
 ```kotlin
-val kotlinValidatorVersion = "0.1.0-beta.10"
+val kotlinValidatorVersion = "0.1.0-beta.11"
 
 dependencies {
     implementation("com.noovoweb:kotlin-validator-spring-mvc:$kotlinValidatorVersion")
@@ -206,7 +206,7 @@ Spring's `@Valid` is also supported via the blocking adapter.
 Requires **Ktor 3.x** — the adapter is built against Ktor 3 and is not compatible with Ktor 2.
 
 ```kotlin
-val kotlinValidatorVersion = "0.1.0-beta.10"
+val kotlinValidatorVersion = "0.1.0-beta.11"
 
 dependencies {
     implementation("com.noovoweb:kotlin-validator-ktor:$kotlinValidatorVersion")

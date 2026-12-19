@@ -8,6 +8,25 @@ While the version is `0.x` / pre-release, the public API may still change betwee
 
 ## [Unreleased]
 
+## [0.1.0-beta.11] - 2026-12-19
+
+### Changed
+- Ktor adapter: `ktor-server-core` (an `api` dependency) bumped from 3.5.1 to 3.5.2.
+- README: note on overriding the Spring Boot-managed coroutines version when using the
+  Spring adapters.
+
+### Fixed
+- Generated `@RequiredIf` / `@RequiredUnless` code no longer triggers a "Redundant call of
+  conversion method" compiler warning in consumer builds when the referenced field is a
+  `String`.
+
+### Internal
+- Build: `com.vanniktech.maven.publish` 0.30.0 → 0.37.0 (Central Portal is now the
+  plugin default), Spotless 8.9.0, binary-compatibility-validator 0.18.1, JUnit 6.1.2,
+  and removal of Gradle deprecations (`afterTask`, project dependency notation).
+- CI: `actions/setup-java` v6, `actions/upload-artifact` v7, `github/codeql-action` 4.37.3.
+- Test sources compile with zero warnings.
+
 ## [0.1.0-beta.10] - 2026-07-08
 
 ### Changed
@@ -103,7 +122,8 @@ While the version is `0.x` / pre-release, the public API may still change betwee
   validators, nested/collection validation with precise error paths, coroutine-native
   execution, i18n, and Spring MVC / Spring WebFlux / Ktor adapters.
 
-[Unreleased]: https://github.com/noovoweb/kotlin-validator/compare/v0.1.0-beta.10...HEAD
+[Unreleased]: https://github.com/noovoweb/kotlin-validator/compare/v0.1.0-beta.11...HEAD
+[0.1.0-beta.11]: https://github.com/noovoweb/kotlin-validator/compare/v0.1.0-beta.10...v0.1.0-beta.11
 [0.1.0-beta.10]: https://github.com/noovoweb/kotlin-validator/compare/v0.1.0-beta.9...v0.1.0-beta.10
 [0.1.0-beta.9]: https://github.com/noovoweb/kotlin-validator/compare/v0.1.0-beta.8...v0.1.0-beta.9
 [0.1.0-beta.8]: https://github.com/noovoweb/kotlin-validator/compare/v0.1.0-beta.7...v0.1.0-beta.8
