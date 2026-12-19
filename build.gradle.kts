@@ -1,7 +1,11 @@
 import com.diffplug.gradle.spotless.SpotlessExtension
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
-import com.vanniktech.maven.publish.SonatypeHost
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+import org.gradle.tooling.events.FinishEvent
+import org.gradle.tooling.events.OperationCompletionListener
+import org.gradle.tooling.events.task.TaskFailureResult
+import org.gradle.tooling.events.task.TaskFinishEvent
+import javax.inject.Inject
 
 plugins {
     alias(libs.plugins.kotlin.jvm) apply false
@@ -102,7 +106,7 @@ subprojects {
     plugins.withId("com.vanniktech.maven.publish") {
         configure<MavenPublishBaseExtension> {
             // Upload to the Central Portal; keep the release manual (review, then publish).
-            publishToMavenCentral(SonatypeHost.CENTRAL_PORTAL, automaticRelease = false)
+            publishToMavenCentral(automaticRelease = false)
             // Sign only when a key is present (ORG_GRADLE_PROJECT_signingInMemoryKey in CI),
             // so local builds and publishToMavenLocal don't require one.
             if (project.findProperty("signingInMemoryKey") != null) {
@@ -154,8 +158,27 @@ reporting {
     }
 }
 
-gradle.taskGraph.afterTask {
-    if (name.startsWith("spotless") && name.endsWith("Check") && state.failure != null) {
-        logger.lifecycle("\n⚠️  Formatting issues found. Run './gradlew spotlessApply build' to auto-fix and build.\n")
+// Print a fix-it hint when a spotless*Check task fails. Uses a build service listener
+// (configuration-cache safe) instead of the deprecated gradle.taskGraph.afterTask.
+abstract class SpotlessFailureHint :
+    BuildService<BuildServiceParameters.None>,
+    OperationCompletionListener {
+    override fun onFinish(event: FinishEvent) {
+        if (event !is TaskFinishEvent || event.result !is TaskFailureResult) return
+        val name = event.descriptor.taskPath.substringAfterLast(':')
+        if (name.startsWith("spotless") && name.endsWith("Check")) {
+            Logging.getLogger(SpotlessFailureHint::class.java).lifecycle(
+                "\n⚠️  Formatting issues found. Run './gradlew spotlessApply build' to auto-fix and build.\n",
+            )
+        }
     }
 }
+
+interface BuildEventsListenerRegistryProvider {
+    @get:Inject
+    val registry: BuildEventsListenerRegistry
+}
+
+objects.newInstance<BuildEventsListenerRegistryProvider>().registry.onTaskCompletion(
+    gradle.sharedServices.registerIfAbsent("spotlessFailureHint", SpotlessFailureHint::class) {},
+)
