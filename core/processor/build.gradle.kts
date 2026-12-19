@@ -23,12 +23,6 @@ dependencies {
     testImplementation(kotlin("test"))
 }
 
-kotlin {
-    compilerOptions {
-        freeCompilerArgs.add("-opt-in=com.tschuchort.compiletesting.ExperimentalKotlinCompilerApi")
-    }
-}
-
 tasks.test {
     useJUnitPlatform()
 }

@@ -26,7 +26,7 @@ class ValidationExtensionsTest {
     data class TestRequest(val name: String, val age: Int)
 
     class PassingValidator : GeneratedValidator<TestRequest> {
-        override suspend fun validate(target: TestRequest, context: ValidationContext) {
+        override suspend fun validate(payload: TestRequest, context: ValidationContext) {
             // Always passes
         }
 
@@ -37,7 +37,7 @@ class ValidationExtensionsTest {
     }
 
     class FailingValidator : GeneratedValidator<TestRequest> {
-        override suspend fun validate(target: TestRequest, context: ValidationContext): Unit = throw ValidationException(
+        override suspend fun validate(payload: TestRequest, context: ValidationContext): Unit = throw ValidationException(
             mapOf("name" to listOf("Name is required"))
         )
 
@@ -104,7 +104,7 @@ class ValidationExtensionsTest {
         }
 
         assertTrue(capturedException != null, "Expected ValidationException to be thrown")
-        assertTrue(capturedException!!.errors.containsKey("name"))
+        assertTrue(capturedException.errors.containsKey("name"))
     }
 
     @Test
@@ -112,7 +112,7 @@ class ValidationExtensionsTest {
         var capturedLocale: Locale? = null
 
         class LocaleCapturingValidator : GeneratedValidator<TestRequest> {
-            override suspend fun validate(target: TestRequest, context: ValidationContext) {
+            override suspend fun validate(payload: TestRequest, context: ValidationContext) {
                 capturedLocale = context.locale
             }
 
@@ -211,7 +211,7 @@ class ValidationExtensionsTest {
         }
 
         assertTrue(capturedException != null, "Expected ValidationException to be thrown")
-        assertTrue(capturedException!!.errors.containsKey("name"))
+        assertTrue(capturedException.errors.containsKey("name"))
     }
 
     @Test
@@ -219,7 +219,7 @@ class ValidationExtensionsTest {
         var capturedLocale: Locale? = null
 
         class LocaleCapturingValidator : GeneratedValidator<TestRequest> {
-            override suspend fun validate(target: TestRequest, context: ValidationContext) {
+            override suspend fun validate(payload: TestRequest, context: ValidationContext) {
                 capturedLocale = context.locale
             }
 

@@ -1460,7 +1460,7 @@ internal class FieldValidatorCodeGenerator {
         fieldPath: String
     ): CodeBlock = CodeBlock.builder().apply {
         addStatement("// @RequiredIf")
-        addStatement("val otherValue = payload.%L", validator.field)
+        addStatement("val otherValue: Any? = payload.%L", validator.field)
         beginControlFlow("if (otherValue?.toString() == %S)", validator.value)
         beginControlFlow("if (value == null || (value is String && value.isBlank()))")
         add(addErrorMessage(validator, "arrayOf<Any>(\"${validator.field}\", \"${validator.value}\")"))
@@ -1475,7 +1475,7 @@ internal class FieldValidatorCodeGenerator {
         fieldPath: String
     ): CodeBlock = CodeBlock.builder().apply {
         addStatement("// @RequiredUnless")
-        addStatement("val otherValue = payload.%L", validator.field)
+        addStatement("val otherValue: Any? = payload.%L", validator.field)
         beginControlFlow("if (otherValue?.toString() != %S)", validator.value)
         beginControlFlow("if (value == null || (value is String && value.isBlank()))")
         add(addErrorMessage(validator, "arrayOf<Any>(\"${validator.field}\", \"${validator.value}\")"))

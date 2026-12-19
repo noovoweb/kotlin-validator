@@ -187,7 +187,7 @@ class ValidationExceptionTest {
         val errors = mapOf("field" to listOf("error"))
         val exception = ValidationException(errors)
 
-        assertTrue(exception is RuntimeException)
+        assertTrue(RuntimeException::class.java.isAssignableFrom(exception::class.java))
     }
 
     @Test
