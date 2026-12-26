@@ -4,7 +4,7 @@
 kotlin = "2.3.21"
 ksp = "2.3.7"
 kotlinx-coroutines = "1.11.0"
-kotlinx-serialization = "1.11.0"
+kotlinx-serialization = "1.13.0"
 spring-boot = "4.1.0"
 ktor = "3.5.2"
 kotlinpoet = "2.3.0"
@@ -13,7 +13,7 @@ mockk = "1.14.11"
 compile-testing = "1.6.0"
 spotless = "8.9.0"
 maven-publish = "0.37.0"
-binary-compatibility-validator = "0.18.1"
+binary-compatibility-validator = "0.18.2"
 
 [libraries]
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
